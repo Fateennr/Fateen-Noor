@@ -6,6 +6,13 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeRaw from "rehype-raw";
 
+type blog = {
+  title: string;
+  description: string;
+  content: string;
+  createdAt: string;
+};
+
 export default function WriteblogPage() {
   const router = useRouter();
 
@@ -17,7 +24,6 @@ export default function WriteblogPage() {
   // State is only needed for UI changes
   const [preview, setPreview] = useState(false);
   const [previewContent, setPreviewContent] = useState("");
-  const [isPublishing, setIsPublishing] = useState(false);
 
   const handlePreview = () => {
     const content = contentRef.current?.value || "";
@@ -30,7 +36,7 @@ export default function WriteblogPage() {
     setPreview(false);
   };
 
-  const publishblog = async () => {
+  const publishblog = () => {
     const title = titleRef.current?.value.trim() || "";
     const description =
       descriptionRef.current?.value.trim() || "";
@@ -42,26 +48,23 @@ export default function WriteblogPage() {
       return;
     }
 
-    setIsPublishing(true);
+    const blog: blog = {
+      title,
+      description,
+      content,
+      createdAt: new Date().toISOString(),
+    };
 
-    try {
-      const response = await fetch("/api/blogs", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ title, description, content }),
-      });
+    const existingblogs: blog[] = JSON.parse(
+      localStorage.getItem("blogs") || "[]"
+    );
 
-      if (!response.ok) {
-        const result = (await response.json()) as { error?: string };
-        throw new Error(result.error || "Unable to publish blog");
-      }
+    localStorage.setItem(
+      "blogs",
+      JSON.stringify([blog, ...existingblogs])
+    );
 
-      router.push("/blogs");
-    } catch (error) {
-      alert(error instanceof Error ? error.message : "Unable to publish blog");
-    } finally {
-      setIsPublishing(false);
-    }
+    router.push("/blogs");
   };
 
   return (
@@ -225,13 +228,11 @@ I learned how distributed systems communicate.
 
           <button
             onClick={publishblog}
-            disabled={isPublishing}
             className="rounded-lg bg-white px-6 py-3
                        text-sm font-semibold text-black
-                       hover:bg-neutral-200 disabled:cursor-not-allowed
-                       disabled:opacity-50"
+                       hover:bg-neutral-200"
           >
-            {isPublishing ? "Publishing..." : "Publish blog"}
+            Publish blog
           </button>
 
         </div>
