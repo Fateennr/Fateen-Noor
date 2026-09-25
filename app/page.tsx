@@ -150,18 +150,18 @@ export default function HomePage() {
 
       <section className="mx-auto max-w-6xl px-6 pb-28 pt-24">
 
-            //       <ChromaticImage
-        src="https://upload.wikimedia.org/wikipedia/commons/1/11/Test-Logo.svg"
-        alt="Two people collaborating in a blue-lit office"
-        backgroundColor="#081d3b"
-        zoom={0.1}
-        displacement={0.03}
-        chromaticShift={0.012}
-        tilt={0.12}
-        className="min-h-[38rem] w-full md:aspect-[16/9] md:min-h-0"
-          >
-              Hello world
-            </ChromaticImage>
+        {/* <ChromaticImage
+          src="https://upload.wikimedia.org/wikipedia/commons/1/11/Test-Logo.svg"
+          alt="Two people collaborating in a blue-lit office"
+          backgroundColor="#081d3b"
+          zoom={0.1}
+          displacement={0.03}
+          chromaticShift={0.012}
+          tilt={0.12}
+          className="min-h-[38rem] w-full md:aspect-[16/9] md:min-h-0"
+        >
+            Hello world
+        </ChromaticImage> */}
 
         <div className="grid gap-16 md:grid-cols-[1.4fr_0.6fr]
                         md:items-end">
