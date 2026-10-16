@@ -1,4 +1,4 @@
-package com.example;
+package com.example.controller;
 
 import java.time.Instant;
 import java.util.List;
@@ -16,6 +16,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
+
+import com.example.ApiResponse;
+import com.example.Blog;
+import com.example.BlogRepository;
 
 @RestController
 @RequestMapping("/api/blogs")
