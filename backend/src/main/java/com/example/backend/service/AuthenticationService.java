@@ -67,6 +67,8 @@ public class AuthenticationService {
     public void verifyUser(VerifyUserDTO input) {
         Optional<User> optionalUser = userRepository.findByEmail(input.getEmail());
 
+        System.out.println(optionalUser);
+
         if (optionalUser.isPresent()) {
             User user = optionalUser.get();
             if (user.getVerificationCodeExpiresAt() == null || user.getVerificationCodeExpiresAt().isBefore(LocalDateTime.now())) {

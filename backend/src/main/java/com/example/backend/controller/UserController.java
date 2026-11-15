@@ -9,11 +9,14 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+
 import com.example.backend.model.User;
 import com.example.backend.service.UserService;
 
 @RequestMapping("/users")
 @RestController
+@SecurityRequirement(name = "bearerAuth")
 public class UserController {
     private final UserService userService;
 
