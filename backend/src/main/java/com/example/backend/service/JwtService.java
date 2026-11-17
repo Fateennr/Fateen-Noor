@@ -7,8 +7,9 @@ import java.util.Map;
 import java.util.function.Function;
 
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
+
+import com.example.backend.model.EmailUserDetails;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
@@ -34,11 +35,11 @@ public class JwtService {
         return claimsResolver.apply(claims);
     }
 
-    public String generateToken(UserDetails userDetails){
+    public String generateToken(EmailUserDetails userDetails){
         return generateToken(new HashMap<>(), userDetails);
     }
 
-    public String generateToken(Map<String, Object> extraClaims, UserDetails userDetails){
+    public String generateToken(Map<String, Object> extraClaims, EmailUserDetails userDetails){
         return buildToken(extraClaims, userDetails, jwtExpiration);
     }
 
@@ -48,13 +49,13 @@ public class JwtService {
 
     private String buildToken(
         Map<String, Object> extraClaims,
-        UserDetails userDetails,
+        EmailUserDetails emailDetails,
         long expiration
     ){
         return Jwts
                 .builder()
                 .setClaims(extraClaims)
-                .setSubject(userDetails.getUsername())
+                .setSubject(emailDetails.getEmail())
                 .setIssuedAt(new Date(System.currentTimeMillis()))
                 .setExpiration(new Date(System.currentTimeMillis() + expiration))
                 .signWith(getSignInKey(), SignatureAlgorithm.HS256)
@@ -62,10 +63,10 @@ public class JwtService {
     }
 
 
-    public boolean isTokenValid(String token, UserDetails userDetails){
-        final String username = extractUsername(token);
+    public boolean isTokenValid(String token, EmailUserDetails userDetails){
+        final String email = extractUsername(token);
 
-        return (username.equals(userDetails.getUsername()) && !isTokenExpired(token));
+        return (email.equals(userDetails.getEmail()) && !isTokenExpired(token));
     }
 
     public boolean isTokenExpired(String token){

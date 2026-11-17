@@ -14,6 +14,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 import org.springframework.web.servlet.HandlerExceptionResolver;
 
+import com.example.backend.model.EmailUserDetails;
 import com.example.backend.service.JwtService;
 
 import jakarta.servlet.FilterChain;
@@ -59,9 +60,16 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter  {
             Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 
             if(userEmail != null && authentication == null){
-                UserDetails userDetails = this.userDetailsService.loadUserByUsername(userEmail);
+                UserDetails userDetails = this.userDetailsService.loadUserByUsername(userEmail); // userDetailsService is a Spring Security interface 
+                // responsible for loading a user when Spring needs to authenticate them, It doesn’t itself store users or check passwords; it retrieves a user record and returns it as UserDetails
+                // thus loadUserbyUsername is the default method to find something
+                // in ApplicationConfiguration it calls the findByEmail() method and returns the whole user
 
-                if(jwtService.isTokenValid(jwt, userDetails)){
+                if (!(userDetails instanceof EmailUserDetails emailUserDetails)) {
+                    throw new IllegalStateException("Loaded user details do not expose an email");
+                } // this check is needed to avoid some unexpected error
+
+                if(jwtService.isTokenValid(jwt, emailUserDetails)){
                     UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
                         userDetails,
                         null,
