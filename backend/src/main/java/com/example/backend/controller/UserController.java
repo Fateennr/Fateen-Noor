@@ -16,6 +16,7 @@ import com.example.backend.responses.UserResponse;
 import com.example.backend.service.UserService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import com.example.backend.responses.MeResponse;
 
 @RequestMapping("/users")
 @RestController
@@ -29,12 +30,20 @@ public class UserController {
     }
 
     @GetMapping("/me")
-    public ResponseEntity<User> authenticatedUser() {
+    public ResponseEntity<MeResponse> authenticatedUser() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         User currentUser = (User) authentication.getPrincipal();
 
-        
-        return ResponseEntity.ok(currentUser);
+        MeResponse response = new MeResponse(
+                currentUser.getUsername(),
+                currentUser.getEmail(),
+                currentUser.getRole(),
+                currentUser.isEnabled(),
+                currentUser.isAccountNonExpired(),
+                currentUser.isAccountNonLocked(),
+                currentUser.isCredentialsNonExpired()
+        );
+        return ResponseEntity.ok(response);
     }
 
     @GetMapping("/")
