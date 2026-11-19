@@ -6,6 +6,9 @@ import com.example.backend.model.Blog;
 import com.example.backend.model.User;
 import com.example.backend.repository.BlogRepository;
 import com.example.backend.utility.SlugUtil;
+
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
@@ -22,6 +25,14 @@ public class BlogService {
 
         return blogRepository.save(blog);
     }
+
+    public List<Blog> allBlogs(){
+        List<Blog> blogs = new ArrayList<>();
+        blogRepository.findAll().forEach(blogs::add);
+        return blogs;
+    }
+
+
 
 
     private String generateUniqueSlug(String source){
