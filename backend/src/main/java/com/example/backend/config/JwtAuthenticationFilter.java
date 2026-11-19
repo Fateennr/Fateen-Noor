@@ -2,7 +2,10 @@ package com.example.backend.config;
 
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.lang.NonNull;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -21,6 +24,7 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import io.jsonwebtoken.ExpiredJwtException;
 
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter  {
@@ -82,6 +86,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter  {
             }
 
             filterChain.doFilter(request, response);
+        }
+        catch(ExpiredJwtException exception){
+            response.setStatus(HttpStatus.UNAUTHORIZED.value());
+            response.setContentType(MediaType.APPLICATION_JSON_VALUE);
+            response.setCharacterEncoding(StandardCharsets.UTF_8.name());
+            response.getWriter().write(
+                "{\"message\":\"JWT token has expired. Please sign in again.\"}"
+            );
         }
         catch(Exception exception){
             handlerExceptionResolver.resolveException(request, response, null, exception);

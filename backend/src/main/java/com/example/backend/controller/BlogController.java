@@ -7,6 +7,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+
 import com.example.backend.dto.CreateBlogDTO;
 import com.example.backend.model.Blog;
 import com.example.backend.service.BlogService;
@@ -14,6 +16,8 @@ import com.example.backend.service.BlogService;
 
 @RequestMapping("/blogs")
 @RestController
+@SecurityRequirement(name = "bearerAuth") // have to add it if we want to lock down the endpoints
+//otherwise it will show the 401 error
 public class BlogController {
 
     private final BlogService blogService;

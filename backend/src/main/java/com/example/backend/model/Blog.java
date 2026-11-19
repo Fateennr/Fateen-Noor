@@ -48,8 +48,8 @@ public class Blog {
     @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
 
-    // null while the post is a draft
-    @Column(name = "published_at")
+    @UpdateTimestamp
+    @Column(name = "published_at", nullable = false)
     private LocalDateTime publishedAt;
 
     // @ManyToOne(optional = false)

@@ -18,8 +18,7 @@ public class BlogService {
     @Transactional
     public Blog createBlog(CreateBlogDTO req){
         String slug = generateUniqueSlug(req.getTitle());
-        Blog blog = new Blog(req.getTitle(), req.getDescription(), slug, req.getCoverImageUrl() );
-
+        Blog blog = new Blog(req.getTitle(), req.getDescription(), slug, req.getCoverImageUrl());
 
         return blogRepository.save(blog);
     }
@@ -30,13 +29,11 @@ public class BlogService {
         if(base.isEmpty()){
             base = "post-" + UUID.randomUUID().toString().substring(0,8);
         }
-
         String slug = base;
         int counter = 2;
         while(blogRepository.existsBySlug(slug)){
             slug = base + "-" + counter++;
         }
-
         return slug;
     }
 }

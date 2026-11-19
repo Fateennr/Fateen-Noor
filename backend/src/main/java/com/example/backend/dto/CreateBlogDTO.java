@@ -7,7 +7,6 @@ import lombok.Setter;
 @Setter
 public class CreateBlogDTO {
     private String title;
-    private String slug;
     private String description;
     private String coverImageUrl;
 }
