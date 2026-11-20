@@ -4,7 +4,10 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ChromaticImage } from "@/components/ui/chromatic-image";
 import Navbar from "@/components/Navbar";
-import HeroSection from "@/components/HeroSection";
+import HeroSection from "@/components/about-me/HeroSection";
+import AboutSection from "@/components/about-me/AboutSection";
+import ExperienceSection from "@/components/about-me/ExperienceSection";
+
 
 type GithubUser = {
   login: string;
@@ -114,7 +117,42 @@ export default function AboutMePage() {
 
           {/* GitHub profile */}
 
-          <div className="border-l border-white/10 pl-8">
+          {/* <div className="border-l border-white/10 pl-8">
+
+                      <div className="mt-10 flex flex-wrap gap-4">
+
+              <a
+                href="#projects"
+                className="rounded-full bg-white px-6 py-3
+                           text-sm font-semibold text-black
+                           hover:bg-neutral-200"
+              >
+                View my work
+              </a>
+
+              <a
+                href="https://github.com/Fateennr"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-white/15
+                           px-6 py-3 text-sm
+                           hover:bg-white/5"
+              >
+                GitHub ↗
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/fateen"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-white/15
+                           px-6 py-3 text-sm
+                           hover:bg-white/5"
+              >
+                LinkedIn ↗
+              </a>
+
+            </div>
 
             {githubUser && (
               <>
@@ -161,172 +199,20 @@ export default function AboutMePage() {
 
           </div>
 
-        </div>
+          */}
+        </div> 
 
       </section>
 
 
       {/* ================= ABOUT ================= */}
 
-      <section
-        id="work"
-        className="border-y border-white/10"
-      >
-
-        <div className="mx-auto max-w-6xl px-6 py-24">
-
-          <div className="grid gap-12 md:grid-cols-[0.35fr_1fr]">
-
-            <p className="font-mono text-sm text-neutral-500">
-              01 / ABOUT
-            </p>
-
-            <div>
-
-              <h2 className="max-w-3xl text-3xl font-semibold
-                             leading-tight md:text-4xl">
-
-                Software engineer focused on building
-                useful, reliable systems.
-
-              </h2>
-
-              <div className="mt-8 max-w-3xl space-y-5
-                              text-neutral-400 leading-8">
-
-                <p>
-                  My work sits at the intersection of backend
-                  engineering, distributed systems and
-                  applied AI.
-                </p>
-
-                <p>
-                  I've worked on real-world software used by
-                  thousands of users, built full-stack products
-                  from the ground up, and experimented with
-                  retrieval-augmented generation and local
-                  language models.
-                </p>
-
-                <p>
-                  I enjoy understanding how systems work
-                  underneath the abstractions — from databases
-                  and APIs to concurrency, networking and
-                  model inference.
-                </p>
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </section>
+        <AboutSection/>
 
 
       {/* ================= EXPERIENCE ================= */}
 
-      <section className="mx-auto max-w-6xl px-6 py-24">
-
-        <div className="grid gap-12 md:grid-cols-[0.35fr_1fr]">
-
-          <p className="font-mono text-sm text-neutral-500">
-            02 / EXPERIENCE
-          </p>
-
-          <div className="space-y-12">
-
-            {/* Star Innovative */}
-
-            <div className="border-b border-white/10 pb-10">
-
-              <div className="flex flex-col justify-between
-                              gap-2 md:flex-row">
-
-                <div>
-                  <h3 className="text-xl font-semibold">
-                    Software Developer
-                  </h3>
-
-                  <p className="mt-1 text-neutral-500">
-                    Star Innovative Technologies Inc.
-                  </p>
-                </div>
-
-                <p className="font-mono text-sm text-neutral-500">
-                  Jan 2025 — Apr 2026
-                </p>
-
-              </div>
-
-              <ul className="mt-6 space-y-3 text-sm
-                             leading-7 text-neutral-400">
-
-                <li>
-                  → Engineered a real-time emergency response
-                  platform serving 10,000+ active users across
-                  6 police stations.
-                </li>
-
-                <li>
-                  → Worked with 500+ verified officers and
-                  conducted field sessions with 100+ officers
-                  to gather product feedback.
-                </li>
-
-                <li>
-                  → Developed a CRM system for 200+ users,
-                  reducing manual workload by 60%.
-                </li>
-
-              </ul>
-
-            </div>
-
-
-            {/* DataAnnotation */}
-
-            <div>
-
-              <div className="flex flex-col justify-between
-                              gap-2 md:flex-row">
-
-                <div>
-                  <h3 className="text-xl font-semibold">
-                    Freelance Data Annotator
-                  </h3>
-
-                  <p className="mt-1 text-neutral-500">
-                    DataAnnotation.tech
-                  </p>
-                </div>
-
-                <p className="font-mono text-sm text-neutral-500">
-                  Feb 2024 — Aug 2024
-                </p>
-
-              </div>
-
-              <p className="mt-6 max-w-3xl text-sm
-                            leading-7 text-neutral-400">
-
-                Evaluated and annotated code generated by
-                large language models, identifying bugs,
-                edge cases and inefficiencies across
-                diverse programming problems.
-
-              </p>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </section>
-
+      <ExperienceSection/>
 
       {/* ================= PROJECTS ================= */}
 
@@ -443,110 +329,7 @@ export default function AboutMePage() {
       </section>
 
 
-      {/* ================= GITHUB ================= */}
 
-      <section className="border-y border-white/10">
-
-        <div className="mx-auto max-w-6xl px-6 py-24">
-
-          <div className="mb-12 flex items-end justify-between">
-
-            <div>
-              <p className="font-mono text-sm text-neutral-500">
-                05 / GITHUB
-              </p>
-
-              <h2 className="mt-3 text-4xl font-semibold">
-                Recent repositories
-              </h2>
-            </div>
-
-            <a
-              href="https://github.com/Fateennr"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden text-sm text-neutral-400
-                         hover:text-white md:block"
-            >
-              View GitHub →
-            </a>
-
-          </div>
-
-
-          {loading ? (
-
-            <div className="py-12 text-neutral-500">
-              Loading repositories...
-            </div>
-
-          ) : (
-
-            <div className="grid gap-4 md:grid-cols-2">
-
-              {repositories.map((repo) => (
-
-                <a
-                  key={repo.id}
-                  href={repo.html_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group rounded-xl border
-                             border-white/10 p-6
-                             hover:border-white/30"
-                >
-
-                  <div className="flex items-start
-                                  justify-between">
-
-                    <h3 className="font-semibold
-                                   group-hover:text-neutral-300">
-                      {repo.name}
-                    </h3>
-
-                    <span className="text-neutral-600">
-                      ↗
-                    </span>
-
-                  </div>
-
-                  <p className="mt-3 min-h-12 text-sm
-                                leading-6 text-neutral-500">
-                    {repo.description ||
-                      "No description provided."}
-                  </p>
-
-                  <div className="mt-6 flex items-center
-                                  gap-5 text-xs
-                                  text-neutral-500">
-
-                    {repo.language && (
-                      <span>
-                        {repo.language}
-                      </span>
-                    )}
-
-                    <span>
-                      ★ {repo.stargazers_count}
-                    </span>
-
-                    <span>
-                      Forks {repo.forks_count}
-                    </span>
-
-                  </div>
-
-                </a>
-
-              ))}
-
-            </div>
-
-          )}
-
-        </div>
-
-      </section>
 
 
       {/* ================= ACHIEVEMENTS ================= */}

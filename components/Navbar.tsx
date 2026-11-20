@@ -36,12 +36,12 @@ export default function Navbar(){
                           Research
                         </a>
             
-                        <Link
-                          href="/vlogs"
+                        {/* <Link
+                          href="/blogs"
                           className="hover:text-white"
                         >
-                          Vlogs
-                        </Link>
+                          Blogs
+                        </Link> */}
             
                         <a
                           href="https://github.com/Fateennr"
