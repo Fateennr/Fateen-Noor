@@ -368,7 +368,7 @@ export default function AboutMePage() {
 
       {/* ================= VLOGS ================= */}
 
-      <section
+      {/* <section
         className="border-y border-white/10 bg-white/[0.015]"
       >
 
@@ -408,7 +408,7 @@ export default function AboutMePage() {
 
         </div>
 
-      </section>
+      </section> */}
 
 
       {/* ================= CONTACT ================= */}
@@ -480,7 +480,7 @@ export default function AboutMePage() {
           </span>
 
           <span>
-            Built with Next.js
+            {/* Built with Next.js */}
           </span>
 
         </div>

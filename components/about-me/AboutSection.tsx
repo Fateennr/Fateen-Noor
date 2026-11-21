@@ -8,7 +8,7 @@ export default function AboutSection(){
 
     const Contents = {
         "title" : "I am Fateen Noor Rafee",
-        "description" : `I'm a **Computer Science** graduate from Islamic University of Technology (IUT), passionate about building things to solve problems.
+        "description" : `A **Computer Science** graduate from Islamic University of Technology (IUT), passionate about building things to solve problems.
 Currently, I'm navigating the transition from Academia to Industry while preparing for the next chapter of my academic journey through Higher Studies.
 
 # A little about my journey:
@@ -42,7 +42,7 @@ Currently, I'm navigating the transition from Academia to Industry while prepari
   remarkPlugins={[remarkGfm]}
   components={{
     strong: ({ children }) => (
-      <strong className="text-white font-semibold">
+      <strong className="text-[#BFBFBF] font-semibold">
         {children}
       </strong>
     ),
