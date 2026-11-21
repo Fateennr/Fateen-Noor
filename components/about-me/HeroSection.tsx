@@ -225,6 +225,8 @@ export default function HeroSection() {
   });
 
   return (
+            <section className="mx-auto flex min-h-[90vh] max-w-6xl flex-col justify-center px-6 pb-28 pt-24">
+
     <div
       ref={rootRef}
       className="relative -translate-y-6"
@@ -311,5 +313,7 @@ export default function HeroSection() {
         </div>
       </div>
     </div>
+            </section>
+
   );
 }
