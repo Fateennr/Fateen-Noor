@@ -27,16 +27,16 @@ const RESEARCH_PROJECTS = [
     topics: ["Biomedical QA", "RAG", "NLI", "PubMed"],
     inProgress: true,
   },
-    {
-    id:3,
+//     {
+//     id:3,
 
-    title: "When Retrieved Evidence Disagrees: Improving RAG with Conflict Awareness",
-    status: "Work in progress",
-    description:
-      "A conflict-aware Retrieval-Augmented Generation framework for biomedical question answering using PubMed. It combines Natural Language Inference-based contradiction detection with source-reliability scoring based on publication type and journal credibility to resolve conflicts between an LLM's parametric knowledge and retrieved evidence, improving evidence selection and factual reliability.",
-    topics: ["Biomedical QA", "RAG", "NLI", "PubMed"],
-    inProgress: true,
-  },
+//     title: "When Retrieved Evidence Disagrees: Improving RAG with Conflict Awareness",
+//     status: "Work in progress",
+//     description:
+//       "A conflict-aware Retrieval-Augmented Generation framework for biomedical question answering using PubMed. It combines Natural Language Inference-based contradiction detection with source-reliability scoring based on publication type and journal credibility to resolve conflicts between an LLM's parametric knowledge and retrieved evidence, improving evidence selection and factual reliability.",
+//     topics: ["Biomedical QA", "RAG", "NLI", "PubMed"],
+//     inProgress: true,
+//   },
 ];
 
 export default function ResearchSection() {
