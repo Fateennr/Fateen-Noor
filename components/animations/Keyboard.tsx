@@ -21,9 +21,9 @@ export default function Keyboard( active : string | null ){
     return (
         <div
         className={[
-            "flex h-8 items-center justify-center rounded-md border",
-            "font-mono text-xs uppercase transition-all ease-out md:h-10 md:text-sm",
-            wide ? "w-40 md:w-52" : "w-8 md:w-10",
+            "flex h-9 items-center justify-center rounded-md border",
+            "font-mono text-sm uppercase transition-all ease-out md:h-11 md:text-base",
+            wide ? "w-44 md:w-56" : "w-9 md:w-11",
             // fast on press, slow fade on release = afterglow
             pressed
             ? "translate-y-0.5 scale-95 border-neutral-100 bg-neutral-100 " +
@@ -40,7 +40,7 @@ export default function Keyboard( active : string | null ){
 
 
     return (
-            <div className="mt-12 flex w-fit flex-col gap-1.5 rounded-xl bg-neutral-950/60 p-5 md:p-6">
+            <div className="mt-12 flex w-fit flex-col gap-1.5 rounded-xl bg-transparent  p-6 md:p-7">
               {ROWS.map((row, i) => (
                 <div key={i} className={`flex gap-1.5 ${ROW_INDENT[i]}`}>
                   {row.map((k) => (

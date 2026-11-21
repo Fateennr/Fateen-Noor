@@ -8,7 +8,7 @@ const InfoList = {
   heading: "Turning curiosities into creative ideas.",
   // index where the grey part of the heading starts
   headingDimFrom: "Turning curiosities into ".length,
-  smallDescription: "",
+  smallDescription: "Scroll down ↓",
 };
 
 // lines are typed in this order
@@ -227,7 +227,7 @@ export default function HeroSection() {
   return (
     <div
       ref={rootRef}
-      className="relative"
+      className="relative -translate-y-6"
       // the fade-up animation moves the text, so re-measure when it ends
       onAnimationEnd={() => measureRef.current()}
     >
@@ -266,11 +266,11 @@ export default function HeroSection() {
         </div>
       )}
 
-      <div className="flex flex-col gap-12 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between">
         <div className="min-w-0 flex-1">
           <p
             aria-label={InfoList.tags}
-            className="mb-6 font-mono text-sm"
+            className="mb-6 font-mono text-base"
             style={rise(0)}
           >
             <TypedText
@@ -283,7 +283,7 @@ export default function HeroSection() {
 
           <h1
             aria-label={InfoList.heading}
-            className="max-w-4xl text-5xl font-bold leading-[1.05]
+            className="max-w-4xl text-6xl font-bold leading-[1.05]
                        tracking-tight md:text-7xl"
             style={rise(0.12)}
           >
@@ -298,7 +298,7 @@ export default function HeroSection() {
           </h1>
 
           <p
-            className="mt-8 max-w-2xl text-lg leading-8 text-neutral-400"
+            className="mt-8 max-w-2xl text-xl leading-8 text-neutral-400"
             style={rise(0.24)}
           >
             {InfoList.smallDescription}

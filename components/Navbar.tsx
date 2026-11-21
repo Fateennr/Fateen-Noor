@@ -7,7 +7,7 @@ export default function Navbar(){
                   {/* ================= NAVBAR ================= */}
             
                   <nav className="sticky top-0 z-50 border-b
-                                  border-white/10 bg-[#0a0a0a]/90
+                                  border-white/10 bg-[#121212]/90
                                   backdrop-blur">
             
                     <div className="mx-auto flex max-w-6xl

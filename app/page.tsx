@@ -1,10 +1,11 @@
+import BackgroundEffect from "@/components/animations/BackgroundEffect";
 
-
-export default function AboutMePage(){
-
-  return(
+export default function App() {
+  return (
     <>
-        Hello World
+      app
+      {/* <BackgroundEffect />
+      <main style={{ color: "white" }}>Your content</main> */}
     </>
-  )
+  );
 }

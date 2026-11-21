@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ChromaticImage } from "@/components/ui/chromatic-image";
+import BackgroundEffect from "@/components/animations/BackgroundEffect";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/about-me/HeroSection";
 import AboutSection from "@/components/about-me/AboutSection";
@@ -91,7 +92,10 @@ export default function AboutMePage() {
 
       {/* ================= HERO ================= */}
 
-      <section className="mx-auto max-w-6xl px-6 pb-28 pt-24">
+      <div className="relative isolate">
+        <BackgroundEffect scope="container" />
+
+        <section className="mx-auto flex min-h-[90vh] max-w-6xl flex-col justify-center px-6 pb-28 pt-24">
 
             {/* //       <ChromaticImage
         src="https://upload.wikimedia.org/wikipedia/commons/1/11/Test-Logo.svg"
@@ -202,7 +206,8 @@ export default function AboutMePage() {
           */}
         </div> 
 
-      </section>
+        </section>
+      </div>
 
 
       {/* ================= ABOUT ================= */}
@@ -443,7 +448,7 @@ export default function AboutMePage() {
           </a>
 
           <a
-            href="https://www.linkedin.com/in/fateen"
+            href="https://www.linkedin.com/in/fateen-noor-33b25627b/"
             target="_blank"
             rel="noopener noreferrer"
             className="rounded-full border border-white/15
