@@ -8,6 +8,7 @@ import ContactSection from "@/components/about-me/ContactSection";
 import ResearchSection from "@/components/about-me/ResearchSection";
 import BlogSection from "@/components/about-me/BlogSection";
 import Footer from "@/components/Footer";
+import ProjectsSection from "@/components/about-me/ProjectsSection";
 
 export default function AboutMePage() {
   return (
@@ -19,6 +20,7 @@ export default function AboutMePage() {
       </div>
       <AboutSection/>
       <ExperienceSection/>
+      <ProjectsSection/>
       <ResearchSection/>
       <AchievementSection/>
       <BlogSection/>
