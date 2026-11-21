@@ -86,7 +86,7 @@ export default function AboutMePage() {
   return (
 
 
-    <main className="min-h-screen bg-[#0a0a0a] text-white">
+    <main className="min-h-screen bg-[#101010] text-white">
 
       <Navbar/>
 

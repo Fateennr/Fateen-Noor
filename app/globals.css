@@ -125,6 +125,11 @@
     @apply bg-background text-foreground;
   }
   html {
-    @apply font-mono;
+    @apply font-mono scroll-smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }

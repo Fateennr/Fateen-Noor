@@ -25,7 +25,7 @@ export default function Navbar(){
                                       md:flex">
             
                         <a href="#work" className="hover:text-white">
-                          Work
+                          Whoami
                         </a>
             
                         <a href="#projects" className="hover:text-white">
@@ -43,14 +43,14 @@ export default function Navbar(){
                           Blogs
                         </Link> */}
             
-                        <a
+                        {/* <a
                           href="https://github.com/Fateennr"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="hover:text-white"
                         >
                           GitHub
-                        </a>
+                        </a> */}
             
                       </div>
             

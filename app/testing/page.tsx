@@ -1,7 +1,7 @@
 "use client";
 
 import { ChromaticImage } from "@/components/ui/chromatic-image";
-import MouseTrail from "./mouseTrail";
+import MouseTrail from "../../components/animations/mouseTrail";
 
 export default function TestingPage(){
     return(

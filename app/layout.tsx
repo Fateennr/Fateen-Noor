@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
-import MouseTrail from "./testing/mouseTrail";
+import MouseTrail from "../components/animations/mouseTrail";
 
 const manrope = Manrope({
   subsets: ["latin"],
