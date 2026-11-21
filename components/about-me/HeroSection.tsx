@@ -266,11 +266,11 @@ export default function HeroSection() {
         </div>
       )}
 
-      <div className="flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between">
+      <div className="flex flex-col gap-6 md:gap-12 lg:flex-row lg:items-start lg:justify-between">
         <div className="min-w-0 flex-1">
           <p
             aria-label={InfoList.tags}
-            className="mb-6 font-mono text-base"
+            className="mb-4 font-mono text-xs sm:text-sm md:mb-6 md:text-base"
             style={rise(0)}
           >
             <TypedText
@@ -283,8 +283,8 @@ export default function HeroSection() {
 
           <h1
             aria-label={InfoList.heading}
-            className="max-w-4xl text-6xl font-bold leading-[1.05]
-                       tracking-tight md:text-7xl"
+            className="max-w-4xl text-4xl font-bold leading-[1.05]
+                       tracking-tight sm:text-5xl md:text-7xl"
             style={rise(0.12)}
           >
             <TypedText
@@ -298,14 +298,15 @@ export default function HeroSection() {
           </h1>
 
           <p
-            className="mt-8 max-w-2xl text-xl leading-8 text-neutral-400"
+            className="mt-6 max-w-2xl text-base leading-7 text-neutral-400
+                       md:mt-8 md:text-xl md:leading-8"
             style={rise(0.24)}
           >
             {InfoList.smallDescription}
           </p>
         </div>
 
-        <div className="flex-none" style={rise(0.4)}>
+        <div className="max-w-full flex-none" style={rise(0.4)}>
           {Keyboard(active ?? "")}
         </div>
       </div>
