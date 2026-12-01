@@ -22,8 +22,8 @@ export default function AboutMePage() {
       <ExperienceSection/>
       <ProjectsSection/>
       <ResearchSection/>
-      <AchievementSection/>
-      <BlogSection/>
+      {/* <AchievementSection/> */}
+      {/* <BlogSection/> */}
       <ContactSection/>
       <Footer/>
     </main>

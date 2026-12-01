@@ -1,6 +1,8 @@
-import BackgroundEffect from "@/components/animations/BackgroundEffect";
+import { redirect } from "next/navigation";
 
 export default function App() {
+
+  redirect("/me");
   return (
     <>
       Hover to /me kindly
