@@ -60,7 +60,7 @@ export default function Navbar(){
                                    px-4 py-2 text-sm
                                    hover:bg-white hover:text-black"
                       >
-                        Let's talk
+                        Let's Connect
                       </a>
             
                     </div>

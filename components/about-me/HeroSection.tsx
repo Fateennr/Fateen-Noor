@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Keyboard from "@/components/animations/Keyboard";
 
 const InfoList = {
-  tags: "SOFTWARE ENGINEER · RESEARCHER",
+  tags: "SOFTWARE ENGINEER · COMPUTER VISION",
   heading: "Turning curiosities into creative ideas.",
   // index where the grey part of the heading starts
   headingDimFrom: "Turning curiosities into ".length,

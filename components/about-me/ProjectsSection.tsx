@@ -49,11 +49,12 @@ const PROJECTS: Project[] = [
       },
     ],
     media: [
-      { type: "video", src: "/videos/metahive-demo.mp4" },
-      { type: "image", src: "/images/metahive-office.png", alt: "MetaHive virtual office view" },
-      { type: "image", src: "/images/metahive-chat.png", alt: "MetaHive chat and document Q&A" },
+      // { type: "video", src: "https://www.youtube.com/watch?v=-DZj-FH7PyY" },
+      { type: "image", src: "/metahive/system-design.png", alt: "MetaHive System Design" },
+      { type: "image", src: "/metahive/mainmap.png", alt: "MetaHive virtual office view" },
+      // { type: "image", src: "https://github.com/SaidurIUT/metahive_revamp/blob/main/apps/frontend/public/discord_service.png", alt: "MetaHive chat and document Q&A" },
     ],
-    links: [{ label: "GitHub", href: "https://github.com/your-name/metahive" }],
+    links: [{ label: "GitHub", href: "https://github.com/SaidurIUT/metahive" }],
   },
   {
     title: "NewsZen",
@@ -81,12 +82,83 @@ const PROJECTS: Project[] = [
       },
     ],
     media: [
-      { type: "image", src: "/images/newszen-feed.png", alt: "NewsZen personalized feed" },
-      { type: "image", src: "/images/newszen-chatbot.png", alt: "NewsZen news chatbot" },
+      { type: "image", src: "/newszen/newszen-home.png", alt: "NewsZen personalized feed" },
+      { type: "image", src: "/newszen/newszen-feed.png", alt: "NewsZen personalized feed" },
+      { type: "image", src: "/newszen/newszen-chatbot.jpg", alt: "NewsZen news chatbot" },
     ],
     links: [{ label: "GitHub", href: "https://github.com/your-name/newszen" }],
   },
-  {
+{
+  title: "29 Card Detection",
+  description:
+    "Computer vision-based game state reconstruction system that detects playing cards from live gameplay footage and extracts structured information about card placements and game progression.",
+  technologies: [
+    "Python",
+    "PyTorch",
+    "YOLOv8",
+    "DINOv2",
+    "FAISS",
+    "OpenCV",
+    "ByteTrack"
+  ],
+  details:
+    "Reconstructs the progression of a 29-card game from overhead video using YOLO-based card localization, DINOv2 visual embeddings, and FAISS similarity search. OpenCV handles perspective correction, while ByteTrack and temporal voting stabilize card recognition across consecutive frames. The system explores reconstructing tricks, identifying trump cards, determining winners, and calculating team scores through game-rule-based logic.",
+  highlights: [
+    "Fine-tuned YOLOv8 for 32-class playing card detection, achieving 0.949 mAP@0.5",
+    "DINOv2 feature extraction with FAISS-based similarity matching for card recognition",
+    "OpenCV perspective transformation for orientation-normalized card representations",
+    "ByteTrack-based object tracking and temporal voting for consistent predictions",
+    "Rule-based trick evaluation, trump priority, winner detection, and team scoring"
+  ],
+  snippets: [
+    {
+      label: "Embedding-based card recognition",
+      language: "python",
+      code: `import faiss
+import numpy as np
+
+def recognize_card(embedding, index, card_labels):
+    embedding = np.asarray(
+        embedding, dtype=np.float32
+    ).reshape(1, -1)
+
+    faiss.normalize_L2(embedding)
+
+    scores, indices = index.search(embedding, 1)
+
+    card = card_labels[indices[0][0]]
+    confidence = float(scores[0][0])
+
+    return card, confidence`,
+    },
+  ],
+  media: [
+
+    {
+      type: "image",
+      src: "/card-detection/trick_1.png",
+      alt: "Detected card instances and reconstructed game state"
+    },
+    {
+      type: "image",
+      src: "/card-detection/results.png",
+      alt: "Playing card detection and recognition using computer vision"
+    },
+    {
+      type: "image",
+      src: "/card-detection/card-detection.png",
+      alt: "Detected card instances and reconstructed game state"
+    },
+  ],
+  links: [
+    {
+      label: "GitHub",
+      href: "https://github.com/Fateennr/29-Card-Detection-Game"
+    }
+  ],
+},
+
+    {
     title: "Tigerverse",
     description:
       "Data-intensive cricket analytics platform for processing large structured sports datasets and generating match and player insights.",
@@ -114,42 +186,9 @@ const PROJECTS: Project[] = [
       },
     ],
     media: [
-      { type: "image", src: "/images/tigerverse-dashboard.png", alt: "Tigerverse match dashboard" },
-      { type: "image", src: "/images/tigerverse-player.png", alt: "Tigerverse player insights" },
-    ],
-    links: [{ label: "GitHub", href: "https://github.com/your-name/tigerverse" }],
-  },
-
-    {
-    title: "Tigerverse2",
-    description:
-      "Data-intensive cricket analytics platform for processing large structured sports datasets and generating match and player insights.",
-    technologies: ["Next.js", "Node.js", "MySQL", "Redis", "Docker"],
-    details:
-      "Tigerverse turns large cricket datasets into match summaries and player insights. Heavy aggregate queries are cached in Redis so dashboards stay fast.",
-    highlights: [
-      "Aggregate queries over ball-by-ball data",
-      "Redis caching for frequently requested stats",
-      "Dockerised stack for local and production parity",
-    ],
-    snippets: [
-      {
-        label: "Cached player stats",
-        language: "ts",
-        code: `export async function getPlayerStats(id: string) {
-  const key = \`player:\${id}:stats\`;
-  const cached = await redis.get(key);
-  if (cached) return JSON.parse(cached);
-
-  const [rows] = await db.query(STATS_SQL, [id]);
-  await redis.set(key, JSON.stringify(rows), "EX", 3600);
-  return rows;
-}`,
-      },
-    ],
-    media: [
-      { type: "image", src: "/images/tigerverse-dashboard.png", alt: "Tigerverse match dashboard" },
-      { type: "image", src: "/images/tigerverse-player.png", alt: "Tigerverse player insights" },
+      { type: "image", src: "/tigerverse/intro.png", alt: "Tigerverse match dashboard" },
+      { type: "image", src: "/tigerverse/profile.png", alt: "Tigerverse match dashboard" },
+      { type: "image", src: "/tigerverse/archi.png", alt: "Tigerverse match dashboard" },
     ],
     links: [{ label: "GitHub", href: "https://github.com/your-name/tigerverse" }],
   },
