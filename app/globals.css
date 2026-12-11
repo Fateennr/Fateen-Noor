@@ -132,4 +132,72 @@
       scroll-behavior: auto;
     }
   }
+
+  .blog-content {
+    color: #d4d4d4;
+    font-size: 1rem;
+    line-height: 1.9;
+  }
+
+  .blog-content > * + * {
+    margin-top: 1.5rem;
+  }
+
+  .blog-content h2,
+  .blog-content h3 {
+    color: white;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .blog-content h2 {
+    margin-top: 3rem;
+    font-size: 1.5rem;
+  }
+
+  .blog-content h3 {
+    margin-top: 2rem;
+    font-size: 1.25rem;
+  }
+
+  .blog-content a {
+    color: white;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .blog-content ul,
+  .blog-content ol {
+    padding-left: 1.5rem;
+  }
+
+  .blog-content ul {
+    list-style: disc;
+  }
+
+  .blog-content ol {
+    list-style: decimal;
+  }
+
+  .blog-content blockquote {
+    border-left: 2px solid rgb(255 255 255 / 25%);
+    padding-left: 1.25rem;
+    color: #a3a3a3;
+  }
+
+  .blog-content img,
+  .blog-content video {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 2rem auto;
+    border-radius: 0.5rem;
+  }
+
+  .blog-content figcaption {
+    margin-top: -1.5rem;
+    color: #737373;
+    font-size: 0.875rem;
+    text-align: center;
+  }
 }
