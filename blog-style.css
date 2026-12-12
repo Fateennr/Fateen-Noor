@@ -60,7 +60,7 @@
     }
 
     article a {
-      color: #b9b9b9;
+      color: #00b4d8;
       text-decoration: underline;
       text-underline-offset: 4px;
     }
@@ -105,3 +105,40 @@
       font-size: 0.85rem;
       color: #777;
     }
+
+    article table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1.2em;
+      font-size: 0.95rem;
+  }
+
+article th, article td {
+  border: 1px solid #262626;
+  padding: 8px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+article th { background: #141414; font-weight: 700; }
+article tr:nth-child(even) td { background: #0f0f0f; }
+
+
+/* Let flex children shrink below their content width */
+main, article, .wrap { min-width: 0; max-width: 100%; }
+
+/* Keep code inside the screen and scroll sideways */
+.highlight, article pre {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.highlight pre { overflow-x: auto; }
+
+article pre, article pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Long inline code or URLs shouldn't push the page wider either */
+article :not(pre) > code { overflow-wrap: anywhere; }
+article p, article li { overflow-wrap: anywhere; }
+
+
+a:hover { color: #3ea9b8; }

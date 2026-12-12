@@ -6,8 +6,6 @@ subtitle: "A short line about what this post covers."
 
 # Steering GPT-2 toward animals without training
  
-Adding a single "animal" direction to GPT-2's activations raised the share of generated samples mentioning an animal from **2.5% to 59%**. A random direction of the same size stayed at 2.5%. No weights were trained or changed.
- 
 "I started shivering when I realised I was gonna win this." We read excitement in that instantly. Can we find where a language model holds a concept, and push on it? I started with a concrete one, animals, on GPT-2 small (12 layers, 768 hidden dimensions).
  
 The method is activation steering, inspired by [Contrastive Activation Addition](https://arxiv.org/abs/2312.06681) (Rimsky et al., ACL 2024).
