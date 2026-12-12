@@ -1,6 +1,7 @@
 title: Fateennr
+relative_url: /portfolio
 permalink: /:year/:month/:day/:title/
 markdown: kramdown
 kramdown:
   input: GFM
-  math_engine: nil
+  # math_engine: nil

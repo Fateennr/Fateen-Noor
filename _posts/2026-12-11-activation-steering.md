@@ -18,8 +18,11 @@ $$
 s = \mu_{\text{animal}} - \mu_{\text{neutral}} \qquad h' = h + \lambda s
 $$
  
-<!-- ![Steering pipeline, layer 6, λ = 4](images/pipeline.png) -->
- 
+<!-- ![Steering pipeline, layer 6, λ = 4]( {{ '/assets/steering_pipeline.svg' | relative_url }}) -->
+<p align="center">
+    <img src="/portfolio/assets/steering_pipeline.svg" alt="Steering pipeline" width="540">
+</p>
+
 A PyTorch forward hook does the whole intervention and is removed afterwards:
  
 ```python
