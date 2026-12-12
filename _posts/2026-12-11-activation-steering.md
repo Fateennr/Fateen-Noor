@@ -1,3 +1,9 @@
+---
+layout: default
+title: "My First Writeup"
+subtitle: "A short line about what this post covers."
+---
+
 # Steering GPT-2 toward animals without training
  
 Adding a single "animal" direction to GPT-2's activations raised the share of generated samples mentioning an animal from **2.5% to 59%**. A random direction of the same size stayed at 2.5%. No weights were trained or changed.
@@ -14,7 +20,7 @@ $$
 s = \mu_{\text{animal}} - \mu_{\text{neutral}} \qquad h' = h + \lambda s
 $$
  
-![Steering pipeline, layer 6, λ = 4](images/pipeline.png)
+<!-- ![Steering pipeline, layer 6, λ = 4](images/pipeline.png) -->
  
 A PyTorch forward hook does the whole intervention and is removed afterwards:
  
@@ -43,7 +49,7 @@ I wrote 20 animal sentences and 20 neutral ones with loosely similar structure, 
  
 Before steering, I checked whether the direction separates sentences it was not built from. Each activation is centred on the midpoint of the two means and projected onto the unit vector of s.
  
-![Projection of 10 held-out sentences onto s](images/heldout.png)
+<!-- ![Projection of 10 held-out sentences onto s](images/heldout.png) -->
  
 Ten sentences are too few for a firm accuracy claim. Treat this as a sanity check, not an evaluation.
  
@@ -55,13 +61,13 @@ Steering moved both the next-token probabilities and the generated text toward a
  
 I summed the probability of 47 single-token animal words on six unrelated prompts. It rose on all six. The absolute values stay under 1%, so the most likely next tokens are still ordinary words like "a" and "the".
  
-![Next-token animal probability before and after steering](images/next-token.png)
- 
+<!-- ![Next-token animal probability before and after steering](images/next-token.png)
+  -->
 ### Steering strength
  
 Animal probability climbs steadily with positive λ, while random vectors of the same norm (mean of five) stay nearly flat. Negative λ has little room to show an effect because the baseline is already close to zero.
  
-![Animal probability against steering strength](images/strength-sweep.png)
+<!-- ![Animal probability against steering strength](images/strength-sweep.png) -->
  
 ### Generated text
  
@@ -81,7 +87,7 @@ The concept shows up clearly, but fluency appears to suffer. I have not measured
  
 Layer 11 shows a ratio of roughly 800 over the unsteered baseline, far above every other layer. This does not show that the last layer represents animals best.
  
-![Layer sweep, steered over unsteered animal probability](images/layer-sweep.png)
+<!-- ![Layer sweep, steered over unsteered animal probability](images/layer-sweep.png) -->
  
 A likely explanation is that a vector added after the final block goes almost straight to the output layer. It can boost animal tokens without the model processing anything further. The vector's size also differs by layer, so λ = 4 is not an equal push everywhere.
  

@@ -1,14 +1,50 @@
 ---
-layout: default
+layout: none
 title: Home
 ---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Fateennr</title>
 
-<h3>Technical Writeups</h3>
-<ul class="post-list">
-  {% for post in site.posts %}
-    <li>
-      <span class="post-date">{{ post.date | date: "%b %d, %Y" }}</span>
-      <a href="/portfolio{{ post.url }}">{{ post.title }}</a>
-    </li>
-  {% endfor %}
-</ul>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/portfolio/blog-style.css">
+</head>
+<body>
+
+  <header>
+    <div class="wrap">
+      <a class="brand" href="/portfolio/">Fateennr Writeups</a>
+      <nav>
+        <a href="https://profile-portfolio-mavc.vercel.app/me">Portfolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <ul class="post-list">
+      {% for post in site.posts %}
+        <li>
+          <span class="post-date">{{ post.date | date: "%b %d, %Y" }}</span>
+          <a class="post-title" href="/portfolio{{ post.url }}">{{ post.title }}</a>
+          {% if post.subtitle %}
+            <p class="post-subtitle">{{ post.subtitle }}</p>
+          {% else %}
+            <p class="post-subtitle">{{ post.excerpt | strip_html | strip_newlines | truncate: 150 }}</p>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </main>
+
+  <footer>
+    <div class="wrap">&copy; {{ site.time | date: "%Y" }} Fateennr</div>
+  </footer>
+
+</body>
+</html>
