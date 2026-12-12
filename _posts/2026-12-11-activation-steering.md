@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "My First Writeup"
-subtitle: "A short line about what this post covers."
+title: "Can LLMs reason out human interpretted concepts mathematically?"
+subtitle: "My first writeup attempt. In this experiment I tried to apply a interpretability technique to figure out the human understandable concept ( like hate, love, or even hunger etc.) to steer the LLM's next response"
 ---
 
 # Steering GPT-2 toward animals without training
